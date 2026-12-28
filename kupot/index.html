@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; connect-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="data:,"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>רפי מיכון</title>
+<link rel="icon" href="data:,"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>הדגמה לצפייה</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#14203f;color:#fff;font:18px/1.5 "Segoe UI",Arial,sans-serif;text-align:center}
 main{width:min(340px,100%)}h1{font-size:1.7rem;line-height:1.25;margin:0 0 6px}p{margin:0 0 22px;color:#d5dbee}label{display:block;margin-bottom:8px}
 input{width:100%;height:68px;border:2px solid #8fa3dc;border-radius:16px;background:#fff;color:#14203f;font:700 34px/1 "Segoe UI",Arial,sans-serif;letter-spacing:.35em;text-align:center;direction:ltr}
 button{width:100%;height:58px;margin-top:14px;border:0;border-radius:16px;background:#fff;color:#14286f;font:700 20px/1 "Segoe UI",Arial,sans-serif;cursor:pointer}button:disabled{opacity:.6}
 :focus-visible{outline:3px solid #ffd166;outline-offset:3px}#m{min-height:3em;margin:16px 0 0}
-</style></head><body><main><h1>רפי מיכון</h1><p>הדף פתוח רק למי שקיבל קישור וקוד.</p>
+</style></head><body><main><h1>הדגמה לצפייה</h1><p>הדף פתוח רק למי שקיבל קישור וקוד.</p>
 <form id="f"><label for="c">קוד בן 4 ספרות</label><input id="c" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" required><button id="b">לפתיחה</button></form><div id="m" role="status"></div></main>
 <script>(() => {
   const SCOPE = new URL('./', location).pathname, $ = i => document.getElementById(i), say = t => { $('m').textContent = t; }, S = 'look-' + SCOPE; let secret = location.hash.slice(1);
