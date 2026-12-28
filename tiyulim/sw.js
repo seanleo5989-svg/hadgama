@@ -4,7 +4,7 @@ const box = m => new Promise((ok, no) => { const r = indexedDB.open('look-' + SC
 self.addEventListener('install', () => self.skipWaiting()); self.addEventListener('activate', e => e.waitUntil(self.clients.claim())); self.addEventListener('message', e => { if (e.data === 'new') { now = null; kept.clear(); } });
 const open = async name => {
   const have = kept.get(name); if (have) { kept.delete(name); kept.set(name, have); return have; }
-  const f = now.files[name], r = await fetch(SCOPE + 'e/' + f[0]); if (!r.ok) throw new Error('net'); const d = await r.arrayBuffer(), b = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, now.key, d.slice(12));
+  const f = now.files[name], r = await fetch(SCOPE + 'e/' + f[0]); if (!r.ok) throw new Error(r.status === 404 ? 'old' : 'net'); const d = await r.arrayBuffer(), b = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, now.key, d.slice(12));
   kept.set(name, b); let sum = 0; for (const x of kept.values()) sum += x.byteLength; for (const [k, x] of kept) { if (sum < 5e7 || k === name) break; kept.delete(k); sum -= x.byteLength; } return b;
 };
 self.addEventListener('fetch', e => {
@@ -17,6 +17,6 @@ self.addEventListener('fetch', e => {
       if (!g || (!g[1] && !g[2])) return new Response(b, { headers: { ...h, 'content-length': size } });
       const a = g[1] ? +g[1] : Math.max(0, size - g[2]), z = g[1] && g[2] ? Math.min(+g[2], size - 1) : size - 1; if (a > z) return new Response('', { status: 416, headers: { 'content-range': 'bytes */' + size } });
       return new Response(b.slice(a, z + 1), { status: 206, headers: { ...h, 'content-range': 'bytes ' + a + '-' + z + '/' + size, 'content-length': z - a + 1 } });
-    } catch (x) { return new Response('', { status: 503 }); }
+    } catch (x) { return e.request.mode === 'navigate' && x.message === 'old' ? Response.redirect(SCOPE, 302) : new Response('', { status: 503 }); }   // a newer version is there: back to the code
   })());
 });
